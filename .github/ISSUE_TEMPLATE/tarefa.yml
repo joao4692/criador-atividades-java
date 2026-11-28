@@ -1,0 +1,70 @@
+name: Tarefa
+description: Uma tarefa pequena (meio dia a um dia), em um único módulo.
+title: "[MODULO-N] "
+labels: ["tarefa"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Só vai para **Pronto Pra Pegar** a tarefa com arquivos e critério de aceite preenchidos.
+  - type: dropdown
+    id: modulo
+    attributes:
+      label: Módulo
+      options: [auth, cursos, importador, ia, atividades, envios, infra]
+    validations:
+      required: true
+  - type: textarea
+    id: objetivo
+    attributes:
+      label: Objetivo
+      description: O que precisa existir quando a tarefa terminar, e por quê.
+    validations:
+      required: true
+  - type: textarea
+    id: arquivos
+    attributes:
+      label: Arquivos que podem ser alterados
+      description: Só estes. Precisou de outro? Avise no card antes.
+      placeholder: |
+        src/main/java/br/com/desafio/criadoratividades/auth/SenhaService.java
+        src/test/java/br/com/desafio/criadoratividades/auth/SenhaServiceTest.java
+    validations:
+      required: true
+  - type: input
+    id: depende
+    attributes:
+      label: Depende de
+      placeholder: "#12, #13 (ou —)"
+  - type: textarea
+    id: aceite
+    attributes:
+      label: Critério de aceite
+      description: Uma linha por item. Cada item precisa ser verificável.
+      placeholder: |
+        - [ ] Senha certa passa na verificação
+        - [ ] Senha errada falha
+        - [ ] Dois hashes da mesma senha são diferentes
+    validations:
+      required: true
+  - type: textarea
+    id: teste
+    attributes:
+      label: Teste que prova
+      placeholder: src/test/java/br/com/desafio/criadoratividades/auth/SenhaServiceTest.java
+    validations:
+      required: true
+  - type: dropdown
+    id: tamanho
+    attributes:
+      label: Tamanho
+      options: ["P (até meio dia)", "M (um dia)"]
+    validations:
+      required: true
+  - type: checkboxes
+    id: acesso
+    attributes:
+      label: Acesso
+      options:
+        - label: Esta tarefa NÃO exige senha, chave ou acesso especial (se exigir, reescreva usando fake, Testcontainers ou variável local).
+          required: true
