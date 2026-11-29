@@ -21,12 +21,18 @@ jobs:
           import os, re, sys
 
           corpo = os.environ.get("PR_BODY") or ""
-          secao = re.search(r"^## Racioc[ií]nio\s*$(.*?)(?=^## |\Z)", corpo, re.S | re.M)
+          sem_comentarios = re.sub(r"<!--.*?-->", "", corpo, flags=re.S)
+
+          if "<!--" in sem_comentarios:
+              print("::error::Há um '<!--' sem o '-->' que fecha. Tudo depois dele fica INVISÍVEL no PR. Feche o comentário e escreva o seu texto fora dele.")
+              sys.exit(1)
+
+          secao = re.search(r"^## Racioc[ií]nio\s*$(.*?)(?=^## |\Z)", sem_comentarios, re.S | re.M)
           if not secao:
               print("::error::O PR não tem a seção '## Raciocínio'. Use o template do PR.")
               sys.exit(1)
 
-          texto = re.sub(r"<!--.*?-->", "", secao.group(1), flags=re.S).strip()
+          texto = secao.group(1).strip()
           if len(texto) < 80:
               print(f"::error::A seção Raciocínio está vazia ou curta demais ({len(texto)} caracteres; mínimo 80). Conte com as suas palavras como você pensou.")
               sys.exit(1)
