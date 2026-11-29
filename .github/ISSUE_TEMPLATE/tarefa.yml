@@ -1,12 +1,12 @@
 name: Tarefa
-description: Uma tarefa pequena (meio dia a um dia), em um único módulo.
+description: Uma tarefa pequena, em um único módulo, bem explicada para quem vai pegar.
 title: "[MODULO-N] "
 labels: ["tarefa"]
 body:
   - type: markdown
     attributes:
       value: |
-        Só vai para **Pronto Pra Pegar** a tarefa com arquivos e critério de aceite preenchidos.
+        Só vai para **Pronto Pra Pegar** a tarefa com objetivo, o que estudar, arquivos e critério de aceite preenchidos.
   - type: dropdown
     id: modulo
     attributes:
@@ -14,11 +14,37 @@ body:
       options: [auth, cursos, importador, ia, atividades, envios, infra]
     validations:
       required: true
+  - type: dropdown
+    id: nivel
+    attributes:
+      label: Nível
+      description: "Iniciante: primeiro contato com o assunto. Intermediário: já fez algo parecido. Avançado: junta vários conceitos ao mesmo tempo."
+      options: ["Iniciante", "Intermediário", "Avançado"]
+    validations:
+      required: true
+  - type: dropdown
+    id: tempo
+    attributes:
+      label: Tempo médio
+      description: Estimativa para quem está no nível do card. Passou muito disso? Avise no card, sem problema.
+      options: ["até 2 horas", "meio dia (até 4 horas)", "um dia (até 8 horas)"]
+    validations:
+      required: true
   - type: textarea
     id: objetivo
     attributes:
       label: Objetivo
       description: O que precisa existir quando a tarefa terminar, e por quê.
+    validations:
+      required: true
+  - type: textarea
+    id: estudar
+    attributes:
+      label: O que estudar antes
+      description: Conceitos e links para quem nunca fez isso.
+      placeholder: |
+        - Hash de senha com BCrypt: <link>
+        - Testes com JUnit 5: <link>
     validations:
       required: true
   - type: textarea
@@ -51,14 +77,8 @@ body:
     id: teste
     attributes:
       label: Teste que prova
+      description: O teste que precisa passar no CI para a tarefa ser aceita.
       placeholder: src/test/java/br/com/desafio/criadoratividades/auth/SenhaServiceTest.java
-    validations:
-      required: true
-  - type: dropdown
-    id: tamanho
-    attributes:
-      label: Tamanho
-      options: ["P (até meio dia)", "M (um dia)"]
     validations:
       required: true
   - type: checkboxes
