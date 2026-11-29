@@ -21,6 +21,12 @@ jobs:
           import os, re, sys
 
           corpo = os.environ.get("PR_BODY") or ""
+
+          for comentario in re.findall(r"<!--.*?-->", corpo, flags=re.S):
+              if re.search(r"^## ", comentario, re.M):
+                  print("::error::Um comentário '<!--' foi aberto e só fechou depois de outra seção (##). Tudo isso fica INVISÍVEL no PR. Feche o comentário com '-->' antes do próximo título e escreva o seu texto fora dele.")
+                  sys.exit(1)
+
           sem_comentarios = re.sub(r"<!--.*?-->", "", corpo, flags=re.S)
 
           if "<!--" in sem_comentarios:
@@ -34,7 +40,7 @@ jobs:
 
           texto = secao.group(1).strip()
           if len(texto) < 80:
-              print(f"::error::A seção Raciocínio está vazia ou curta demais ({len(texto)} caracteres; mínimo 80). Conte com as suas palavras como você pensou.")
+              print(f"::error::A seção Raciocínio está vazia ou curta demais ({len(texto)} caracteres; mínimo 80). Atenção: o que está entre '<!--' e '-->' NÃO conta, porque fica invisível no PR. Escreva abaixo da linha que termina em '-->'.")
               sys.exit(1)
 
           print(f"Raciocínio ok ({len(texto)} caracteres).")
