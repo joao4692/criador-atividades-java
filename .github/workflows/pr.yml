@@ -1,0 +1,35 @@
+name: PR
+
+on:
+  pull_request:
+    branches: [develop]
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  raciocinio:
+    name: raciocinio
+    runs-on: ubuntu-latest
+    steps:
+      - name: Conferir a seção Raciocínio
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          python3 - <<'PY'
+          import os, re, sys
+
+          corpo = os.environ.get("PR_BODY") or ""
+          secao = re.search(r"^## Racioc[ií]nio\s*$(.*?)(?=^## |\Z)", corpo, re.S | re.M)
+          if not secao:
+              print("::error::O PR não tem a seção '## Raciocínio'. Use o template do PR.")
+              sys.exit(1)
+
+          texto = re.sub(r"<!--.*?-->", "", secao.group(1), flags=re.S).strip()
+          if len(texto) < 80:
+              print(f"::error::A seção Raciocínio está vazia ou curta demais ({len(texto)} caracteres; mínimo 80). Conte com as suas palavras como você pensou.")
+              sys.exit(1)
+
+          print(f"Raciocínio ok ({len(texto)} caracteres).")
+          PY
